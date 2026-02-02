@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ddwiomvev27ne" path="res://scenes/scenes_browser.gd" id="1_browser"]
+
+[node name="ScenesBrowser" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_browser")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnBack" type="Button" parent="VBoxContainer/Toolbar"]
+layout_mode = 2
+text = "< Back"
+
+[node name="Title" type="Label" parent="VBoxContainer/Toolbar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Scenes"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = 200
+
+[node name="SceneList" type="ItemList" parent="VBoxContainer/HSplitContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HSplitContainer/ViewportContainer"]
+handle_input_locally = false
+size = Vector2i(800, 600)
+render_target_update_mode = 4
+
+[node name="PlaceholderLabel" type="Label" parent="VBoxContainer/HSplitContainer/ViewportContainer/SubViewport"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -50.0
+offset_right = 150.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 1)
+text = "Select a scene from the list"
+horizontal_alignment = 1
+vertical_alignment = 1

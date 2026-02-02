@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dnuqcusq4n1wg"]
+
+[ext_resource type="Script" uid="uid://bk5su5r0ilbl7" path="res://shaders.gd" id="1_shaders"]
+
+[node name="Main" type="Control" unique_id=734436246]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shaders")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1427339054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="VBoxContainer" unique_id=188030269]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnBack" type="Button" parent="VBoxContainer/Toolbar" unique_id=559379912]
+layout_mode = 2
+text = "< Back"
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Toolbar" unique_id=59512859]
+layout_mode = 2
+
+[node name="PresetLabel" type="Label" parent="VBoxContainer/Toolbar" unique_id=220660614]
+layout_mode = 2
+text = "Preset:"
+
+[node name="PresetDropdown" type="OptionButton" parent="VBoxContainer/Toolbar" unique_id=757311441]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="HSeparator" type="VSeparator" parent="VBoxContainer/Toolbar" unique_id=35170594]
+layout_mode = 2
+
+[node name="DisplayLabel" type="Label" parent="VBoxContainer/Toolbar" unique_id=58034701]
+layout_mode = 2
+text = "Display:"
+
+[node name="BtnWindowed" type="Button" parent="VBoxContainer/Toolbar" unique_id=210362732]
+layout_mode = 2
+toggle_mode = true
+text = "Windowed"
+
+[node name="BtnScaled" type="Button" parent="VBoxContainer/Toolbar" unique_id=1399790166]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Scaled"
+
+[node name="BtnFullscreen" type="Button" parent="VBoxContainer/Toolbar" unique_id=196500081]
+layout_mode = 2
+toggle_mode = true
+text = "Fullscreen"
+
+[node name="Spacer" type="Control" parent="VBoxContainer/Toolbar" unique_id=1626021764]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnControls" type="Button" parent="VBoxContainer/Toolbar" unique_id=1129957157]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Controls"
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="VBoxContainer" unique_id=1382369043]
+layout_mode = 2
+size_flags_vertical = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/ViewportContainer" unique_id=1556383293]
+handle_input_locally = false
+size = Vector2i(1152, 613)
+render_target_update_mode = 4
+
+[node name="ShaderRect" type="ColorRect" parent="VBoxContainer/ViewportContainer/SubViewport" unique_id=1675661040]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.2, 0.25, 1)
+
+[node name="ControlsWindow" type="Window" parent="." unique_id=2000802633]
+title = "Shader Controls"
+initial_position = 2
+size = Vector2i(350, 400)
+visible = false
+always_on_top = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ControlsWindow" unique_id=816906852]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlsContainer" type="VBoxContainer" parent="ControlsWindow/ScrollContainer" unique_id=1347067389]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

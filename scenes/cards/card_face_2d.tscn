@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/cards/card_face_2d.gd" id="1_face2d"]
+
+[node name="CardFace2D" type="SubViewport"]
+script = ExtResource("1_face2d")
+disable_3d = true
+transparent_bg = false
+size = Vector2i(256, 358)
+render_target_update_mode = 4
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 256.0
+offset_bottom = 358.0
+color = Color(0.98, 0.96, 0.92, 1)
+
+[node name="Border" type="ColorRect" parent="."]
+offset_right = 256.0
+offset_bottom = 358.0
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="BorderInner" type="ColorRect" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 252.0
+offset_bottom = 354.0
+color = Color(0.98, 0.96, 0.92, 1)
+
+[node name="TopLeftRank" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 52.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 28
+text = "A"
+horizontal_alignment = 1
+
+[node name="TopLeftSuit" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 36.0
+offset_right = 52.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 24
+text = "♠"
+horizontal_alignment = 1
+
+[node name="BottomRightRank" type="Label" parent="."]
+offset_left = 204.0
+offset_top = 286.0
+offset_right = 244.0
+offset_bottom = 326.0
+rotation = 3.14159
+pivot_offset = Vector2(20, 20)
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 28
+text = "A"
+horizontal_alignment = 1
+
+[node name="BottomRightSuit" type="Label" parent="."]
+offset_left = 204.0
+offset_top = 314.0
+offset_right = 244.0
+offset_bottom = 350.0
+rotation = 3.14159
+pivot_offset = Vector2(20, 18)
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 24
+text = "♠"
+horizontal_alignment = 1
+
+[node name="CenterDisplay" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 100.0
+offset_right = 256.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 120
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PipsContainer" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
